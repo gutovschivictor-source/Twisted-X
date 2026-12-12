@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a7a"/><stop offset=".6" stop-color="#071a3d"/><stop offset="1" stop-color="#020812"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3d8bff" stop-opacity=".45"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></radialGradient>
+<linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9d2ff"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset="1" stop-color="#1c58c9"/></linearGradient>
+<path id="T" d="M112 124 H400 V204 H296 V404 L256 366 L216 404 V204 H112 Z"/>
+<clipPath id="L"><rect x="0" y="0" width="256" height="512"/></clipPath>
+<clipPath id="R"><rect x="256" y="0" width="256" height="512"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/><circle cx="256" cy="256" r="230" fill="url(#gl)"/>
+<g transform="translate(256 262) scale(1.0) translate(-256 -264)" stroke-linejoin="round">
+<use href="#T" transform="translate(10 12)" fill="#04122b" opacity=".6"/>
+<use href="#T" fill="url(#lt)" stroke="url(#lt)" stroke-width="6" clip-path="url(#L)"/>
+<use href="#T" fill="url(#dk)" stroke="url(#dk)" stroke-width="6" clip-path="url(#R)"/>
+</g></svg>
