@@ -296,6 +296,42 @@ background:radial-gradient(70% 34% at 50% 104%,color-mix(in srgb,var(--k1) 50%,t
 #cfNo{background:rgba(255,255,255,.08);color:var(--ink)}
 #toast{position:absolute;left:50%;top:calc(var(--sat) + 18px);transform:translate(-50%,-80px);padding:11px 20px;border-radius:99px;font-size:14px;z-index:9;white-space:nowrap;transition:transform .55s var(--ease);max-width:92%;overflow:hidden;text-overflow:ellipsis}
 #toast.on{transform:translate(-50%,0)}
+
+/* ===== Ecrane mari / orizontale (tablete, laptop, desktop) ===== */
+@media (min-width:900px) and (min-height:560px){
+ .app{max-width:none;--panel:min(500px,40vw)}
+ /* bara de file devine o bară verticală în stânga */
+ .tabbar{left:24px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;gap:6px;padding:8px;border-radius:36px}
+ .app.open .tabbar{transform:translateY(-50%);opacity:1}
+ .tb{width:78px;padding:11px 0 9px;font-size:12px}
+ .tab{padding-left:140px;padding-right:0;transition:opacity .4s,transform .5s var(--ease),filter .5s,right .6s var(--ease)}
+ .app.open .tab.on{transform:none;opacity:1;filter:none;border-radius:0}
+ .hd{padding:0 48px}
+ /* biblioteca: cărți mari, carusel pe lățimea rămasă */
+ #tLib{padding-top:calc(var(--sat) + 28px)}
+ .app.open #tLib{right:var(--panel)}
+ .car{--sw:min(24vw,320px);margin-top:5vh}
+ .bk{--u:min(30vh,230px)}
+ .info{min-height:130px}.info h2{font-size:clamp(30px,4.4vw,52px)}.info p{font-size:17px}
+ /* detaliile cărții: panou în dreapta, biblioteca rămâne vizibilă */
+ .sheet{left:auto;right:0;width:var(--panel);transform:translateX(100%);border-left:1px solid rgba(255,255,255,.1);box-shadow:-30px 0 80px rgba(0,0,0,.55)}
+ .app.open .sheet{transform:none}
+ .hero{padding:24px 0 44px}
+ .hero .bk{--u:min(26vh,200px)}
+ /* progres: coloană centrată */
+ #tProg{padding-right:48px}
+ #tProg>*{width:min(760px,calc(100% - 48px));margin-left:auto;margin-right:auto}
+ #tProg>h1{margin-top:18px}
+ /* statistici și export: conținut centrat, nu întins */
+ .sx{padding-left:max(20px,calc(50% - 380px));padding-right:max(20px,calc(50% - 380px))}
+ .ex{padding-left:140px}
+}
+@media (min-width:1500px) and (min-height:760px){
+ .app{--panel:min(560px,36vw)}
+ .car{--sw:min(22vw,380px)}
+ .bk{--u:min(34vh,270px)}
+ .hero .bk{--u:min(30vh,240px)}
+}
 @media(prefers-reduced-motion:reduce){*:not(.bdg *,.bpop *,.cele,.cele *,.amb,.pzl *){transition-duration:.01s!important;animation:none!important}.pc{transition-duration:.9s!important}}
 
 /* puzzle */
@@ -530,6 +566,7 @@ background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--gold) 34%,
 
 .exr{display:flex;align-items:center;justify-content:space-between;margin:22px 26px 8px}
 .exr .cap{margin:0!important}
+.exg{display:flex;gap:8px}.exr.bkp{margin-top:4px}
 .exbtn{display:flex;align-items:center;gap:7px;height:34px;padding:0 15px 0 12px;border-radius:99px;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.02em}
 .exbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ex{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;padding:calc(var(--sat) + 62px) 20px calc(20px + var(--sab));visibility:hidden;pointer-events:none;transition:visibility 0s linear .5s}
@@ -573,6 +610,7 @@ background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--gold) 34%,
 <div class="pace" id="pPace"></div>
 </div>
 <div class="exr"><div class="cap">Serie</div><button class="exbtn glass tap" id="exBtn" aria-label="Exportă cărțile terminate"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v5.5A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V13"/></svg>Exportă</button></div>
+<div class="exr bkp"><div class="cap">Copie de rezervă</div><div class="exg"><button class="exbtn glass tap" id="bkSave" aria-label="Salvează tot progresul într-un fișier"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>Salvează</button><button class="exbtn glass tap" id="bkLoad" aria-label="Încarcă progresul dintr-un fișier"><svg viewBox="0 0 24 24"><path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>Încarcă</button></div></div>
 <div class="card glass grp" id="pList" style="padding:0"></div>
 </main>
 
@@ -1105,7 +1143,6 @@ function mk(c,cls,v){var e=document.createElement("i");e.className=cls;for(var k
  BOOKS.forEach(function(b){var c=document.createElement("div"),i;c.className="pc";c.dataset.id=b.id;
   c.style.cssText="--g1:"+b.g1+";--g2:"+b.g2+";--k1:"+b.f1+";--k2:"+b.f2+";--k3:"+b.f3;
   ["bgi","dk","spot","bm"].forEach(function(n){var e=document.createElement("i");e.className=n;c.appendChild(e)});
-  for(i=0;i<22;i++)mk(c,"p",{"--x":rnd(4,96)+"%","--s":rnd(2,5)+"px","--d":rnd(4,9)+"s","--dl":-rnd(0,9)+"s","--dx":rnd(-60,60)+"px"});
   fx.appendChild(c)})})();
 ambLibStart();measure();
 paintAll();onScroll();
@@ -5589,6 +5626,45 @@ function off(e){var r=e.target.closest(".pr");if(!r||(e.type==="pointerout"&&r.c
 </script>
 <script>
 if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+<script>
+(function(){
+var K="twistedLibrary.v2";
+document.getElementById("bkSave").addEventListener("click",function(){
+ var d;try{d=JSON.parse(localStorage.getItem(K))}catch(e){}
+ if(!d){alert("Nu există încă progres de salvat.");return}
+ var name="biblioteca-backup-"+new Date().toISOString().slice(0,10)+".json",
+     txt=JSON.stringify({app:"twistedLibrary",version:2,saved:new Date().toISOString(),data:d},null,1),f=null;
+ try{f=new File([txt],name,{type:"application/json"})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){});return}
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+});
+var inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";inp.style.display="none";document.body.appendChild(inp);
+document.getElementById("bkLoad").addEventListener("click",function(){inp.value="";inp.click()});
+inp.addEventListener("change",function(){
+ var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){
+  try{var o=JSON.parse(r.result),d=o&&o.data?o.data:o;if(!d||!d.last||typeof d.last!=="object")throw 0;
+   if(!confirm("Înlocuiești progresul actual cu cel din fișier?"))return;
+   localStorage.setItem(K,JSON.stringify(d));location.reload()}
+  catch(e){alert("Fișierul nu pare o copie de rezervă validă.")}};
+ r.readAsText(f)});
+})();
+</script>
+<script>
+/* Tastatură pentru ecrane mari: ← → schimbă cartea, Esc închide panoul */
+document.addEventListener("keydown",function(e){
+ var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
+ var app=document.getElementById("app"),$=function(i){return document.getElementById(i)};
+ if(e.key==="Escape"){
+  if($("ex").classList.contains("on"))$("exX").click();
+  else if($("sx").classList.contains("on"))$("sxBack").click();
+  else if(app.classList.contains("open"))$("back").click();
+  return}
+ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ var lib=$("tLib");if(!lib.classList.contains("on"))return;
+ var car=$("car"),sl=car.querySelector(".slot");if(!sl)return;
+ e.preventDefault();car.scrollBy({left:(e.key==="ArrowRight"?1:-1)*sl.offsetWidth,behavior:"smooth"})});
 </script>
 </body>
 </html>
